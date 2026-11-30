@@ -37,7 +37,10 @@ namespace LibraryApp
         {
             using (var editForm = new LibrarianEditForm(_librarianRepository))
             {
-                if (editForm.ShowDialog() == DialogResult.OK) LoadData();
+                if (editForm.ShowDialog() == DialogResult.OK)
+                {
+                    LoadData();
+                }
             }
         }
 
@@ -47,23 +50,41 @@ namespace LibraryApp
             {
                 using (var editForm = new LibrarianEditForm(_librarianRepository, selected))
                 {
-                    if (editForm.ShowDialog() == DialogResult.OK) LoadData();
+                    if (editForm.ShowDialog() == DialogResult.OK)
+                    {
+                        LoadData();
+                    }
                 }
             }
-            else MessageBox.Show("Выберите строку.", "Внимание", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+            else
+            {
+                MessageBox.Show("Выберите строку для редактирования.", "Внимание", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+            }
         }
 
         private void btnDelete_Click(object sender, EventArgs e)
         {
             if (dgvLibrarians.CurrentRow?.DataBoundItem is Librarian selected)
             {
-                if (MessageBox.Show($"Удалить '{selected.FullName}'?", "Подтверждение", MessageBoxButtons.YesNo) == DialogResult.Yes)
+                var result = MessageBox.Show($"Удалить библиотекаря '{selected.FullName}'?", "Подтверждение", MessageBoxButtons.YesNo, MessageBoxIcon.Question);
+
+                if (result == DialogResult.Yes)
                 {
-                    _librarianRepository.Delete(selected.Id);
-                    LoadData();
+                    try
+                    {
+                        _librarianRepository.Delete(selected.Id);
+                        LoadData();
+                    }
+                    catch (Exception ex)
+                    {
+                        MessageBox.Show(ex.Message, "Ошибка удаления", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                    }
                 }
             }
-            else MessageBox.Show("Выберите строку.", "Внимание", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+            else
+            {
+                MessageBox.Show("Выберите строку для удаления.", "Внимание", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+            }
         }
     }
 }

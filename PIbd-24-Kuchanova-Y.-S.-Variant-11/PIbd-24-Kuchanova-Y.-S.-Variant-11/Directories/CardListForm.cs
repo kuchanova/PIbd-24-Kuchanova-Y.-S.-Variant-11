@@ -37,7 +37,10 @@ namespace LibraryApp
         {
             using (var editForm = new CardEditForm(_cardRepository))
             {
-                if (editForm.ShowDialog() == DialogResult.OK) LoadData();
+                if (editForm.ShowDialog() == DialogResult.OK)
+                {
+                    LoadData();
+                }
             }
         }
 
@@ -47,23 +50,41 @@ namespace LibraryApp
             {
                 using (var editForm = new CardEditForm(_cardRepository, selected))
                 {
-                    if (editForm.ShowDialog() == DialogResult.OK) LoadData();
+                    if (editForm.ShowDialog() == DialogResult.OK)
+                    {
+                        LoadData();
+                    }
                 }
             }
-            else MessageBox.Show("Выберите строку.", "Внимание", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+            else
+            {
+                MessageBox.Show("Выберите строку для редактирования.", "Внимание", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+            }
         }
 
         private void btnDelete_Click(object sender, EventArgs e)
         {
             if (dgvCards.CurrentRow?.DataBoundItem is LibraryCard selected)
             {
-                if (MessageBox.Show($"Удалить билет '{selected.Number}'?", "Подтверждение", MessageBoxButtons.YesNo) == DialogResult.Yes)
+                var result = MessageBox.Show($"Удалить читательский билет '{selected.Number}'?", "Подтверждение", MessageBoxButtons.YesNo, MessageBoxIcon.Question);
+
+                if (result == DialogResult.Yes)
                 {
-                    _cardRepository.Delete(selected.Id);
-                    LoadData();
+                    try
+                    {
+                        _cardRepository.Delete(selected.Id);
+                        LoadData();
+                    }
+                    catch (Exception ex)
+                    {
+                        MessageBox.Show(ex.Message, "Ошибка удаления", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                    }
                 }
             }
-            else MessageBox.Show("Выберите строку.", "Внимание", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+            else
+            {
+                MessageBox.Show("Выберите строку для удаления.", "Внимание", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+            }
         }
     }
 }

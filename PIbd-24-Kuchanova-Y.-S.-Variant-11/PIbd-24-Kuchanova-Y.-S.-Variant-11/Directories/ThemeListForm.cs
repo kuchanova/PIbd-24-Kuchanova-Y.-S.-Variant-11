@@ -67,10 +67,18 @@ namespace LibraryApp
             if (dgvThemes.CurrentRow?.DataBoundItem is Theme selectedTheme)
             {
                 var result = MessageBox.Show($"Удалить тематику '{selectedTheme.Name}'?", "Подтверждение", MessageBoxButtons.YesNo, MessageBoxIcon.Question);
+
                 if (result == DialogResult.Yes)
                 {
-                    _themeRepository.Delete(selectedTheme.Id);
-                    LoadData();
+                    try
+                    {
+                        _themeRepository.Delete(selectedTheme.Id);
+                        LoadData();
+                    }
+                    catch (Exception ex)
+                    {
+                        MessageBox.Show(ex.Message, "Ошибка удаления", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                    }
                 }
             }
             else
