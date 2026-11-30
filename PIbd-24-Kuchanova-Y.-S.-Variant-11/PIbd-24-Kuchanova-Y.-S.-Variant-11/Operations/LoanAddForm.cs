@@ -69,7 +69,7 @@ namespace LibraryApp
                 Publication publication = (Publication)cmbPublication.SelectedItem;
                 Librarian librarian = (Librarian)cmbLibrarian.SelectedItem;
 
-                var newLoan = Loan.Create(1, dtpIssueDate.Value, dtpDueDate.Value, null, reader.Id, publication.Id, librarian.Id);
+                var newLoan = Loan.Create(0, dtpIssueDate.Value, dtpDueDate.Value, null, reader.Id, publication.Id, librarian.Id);
                 _loanRepository.Add(newLoan);
 
                 this.DialogResult = DialogResult.OK;

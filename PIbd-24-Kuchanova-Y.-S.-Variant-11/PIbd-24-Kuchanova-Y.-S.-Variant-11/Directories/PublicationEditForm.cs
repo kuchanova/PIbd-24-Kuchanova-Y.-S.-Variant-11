@@ -88,7 +88,7 @@ namespace LibraryApp
 
                 if (_publication == null)
                 {
-                    var newPublication = Publication.Create(1, txtTitle.Text, type, selectedTheme.Id);
+                    var newPublication = Publication.Create(0, txtTitle.Text, type, selectedTheme.Id);
                     _publicationRepository.Add(newPublication);
                 }
                 else

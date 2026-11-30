@@ -54,7 +54,7 @@ namespace LibraryApp
 
                 if (_card == null)
                 {
-                    var newCard = LibraryCard.Create(1, txtNumber.Text, dtpStartDate.Value, dtpFinishDate.Value);
+                    var newCard = LibraryCard.Create(0, txtNumber.Text, dtpStartDate.Value, dtpFinishDate.Value);
                     _cardRepository.Add(newCard);
                 }
                 else
