@@ -3,18 +3,40 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
+using System.ComponentModel.DataAnnotations;
+using System.ComponentModel.DataAnnotations.Schema;
 
 namespace Library.Domain.Models
 {
     public class Loan
     {
+        [Key]
         public int Id { get; private set; }
+
+        [Column(TypeName = "date")]
         public DateTime IssueDate { get; private set; }
+
+        [Column(TypeName = "date")]
         public DateTime DueDate { get; private set; }
+
+        [Column(TypeName = "date")]
         public DateTime? ActualReturnDate { get; private set; }
         public int ReaderId { get; private set; }
         public int PublicationId { get; private set; }
         public int LibrarianId { get; private set; }
+
+        [ForeignKey(nameof(ReaderId))]
+        public Reader Reader { get; private set; }
+
+        [ForeignKey(nameof(PublicationId))]
+        public Publication Publication { get; private set; }
+
+        [ForeignKey(nameof(LibrarianId))]
+        public Librarian Librarian { get; private set; }
+
+        protected Loan()
+        {
+        }
 
         private Loan(int id, DateTime issueDate, DateTime dueDate, DateTime? actualReturnDate, int readerId, int publicationId, int librarianId)
         {
@@ -29,8 +51,8 @@ namespace Library.Domain.Models
 
         public static Loan Create(int id, DateTime issueDate, DateTime dueDate, DateTime? actualReturnDate, int readerId, int publicationId, int librarianId)
         {
-            if (id <= 0)
-                throw new ArgumentException("ID должен быть больше 0", nameof(id));
+            if (id < 0)
+                throw new ArgumentException("ID не может быть отрицательным", nameof(id));
 
             if (dueDate < issueDate)
                 throw new ArgumentException("Срок возврата не может быть раньше даты выдачи", nameof(dueDate));
