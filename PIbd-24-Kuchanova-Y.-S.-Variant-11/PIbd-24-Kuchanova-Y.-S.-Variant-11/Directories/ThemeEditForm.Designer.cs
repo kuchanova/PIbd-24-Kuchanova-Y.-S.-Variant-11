@@ -31,11 +31,12 @@
             txtName = new TextBox();
             btnSave = new Button();
             btnCancel = new Button();
+            lblName = new Label();
             SuspendLayout();
             // 
             // txtName
             // 
-            txtName.Location = new Point(82, 42);
+            txtName.Location = new Point(164, 43);
             txtName.Name = "txtName";
             txtName.Size = new Size(125, 27);
             txtName.TabIndex = 0;
@@ -60,16 +61,26 @@
             btnCancel.UseVisualStyleBackColor = true;
             btnCancel.Click += btnCancel_Click;
             // 
+            // lblName
+            // 
+            lblName.AutoSize = true;
+            lblName.Location = new Point(10, 46);
+            lblName.Name = "lblName";
+            lblName.Size = new Size(148, 20);
+            lblName.TabIndex = 3;
+            lblName.Text = "Название тематики:";
+            // 
             // ThemeEditForm
             // 
             AutoScaleDimensions = new SizeF(8F, 20F);
             AutoScaleMode = AutoScaleMode.Font;
             ClientSize = new Size(301, 203);
+            Controls.Add(lblName);
             Controls.Add(btnCancel);
             Controls.Add(btnSave);
             Controls.Add(txtName);
             Name = "ThemeEditForm";
-            Text = "ThemeEditForm";
+            Text = "Добавление и редактирование тематики";
             ResumeLayout(false);
             PerformLayout();
         }
@@ -79,5 +90,6 @@
         private TextBox txtName;
         private Button btnSave;
         private Button btnCancel;
+        private Label lblName;
     }
 }

@@ -38,11 +38,15 @@
             // dgvThemes
             // 
             dgvThemes.AllowUserToAddRows = false;
+            dgvThemes.AllowUserToDeleteRows = false;
+            dgvThemes.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
             dgvThemes.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
             dgvThemes.Dock = DockStyle.Top;
             dgvThemes.Location = new Point(0, 0);
+            dgvThemes.MultiSelect = false;
             dgvThemes.Name = "dgvThemes";
             dgvThemes.ReadOnly = true;
+            dgvThemes.RowHeadersVisible = false;
             dgvThemes.RowHeadersWidth = 51;
             dgvThemes.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
             dgvThemes.Size = new Size(800, 403);
@@ -88,7 +92,7 @@
             Controls.Add(btnAdd);
             Controls.Add(dgvThemes);
             Name = "ThemeListForm";
-            Text = "ThemeListForm";
+            Text = "Тематики";
             ((System.ComponentModel.ISupportInitialize)dgvThemes).EndInit();
             ResumeLayout(false);
         }

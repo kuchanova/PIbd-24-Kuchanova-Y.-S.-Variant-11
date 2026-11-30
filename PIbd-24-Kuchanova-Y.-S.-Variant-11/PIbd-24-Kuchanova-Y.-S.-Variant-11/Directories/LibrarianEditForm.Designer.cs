@@ -31,11 +31,12 @@
             txtFullName = new TextBox();
             btnSave = new Button();
             btnCancel = new Button();
+            lblFullName = new Label();
             SuspendLayout();
             // 
             // txtFullName
             // 
-            txtFullName.Location = new Point(82, 42);
+            txtFullName.Location = new Point(164, 40);
             txtFullName.Name = "txtFullName";
             txtFullName.Size = new Size(125, 27);
             txtFullName.TabIndex = 0;
@@ -60,16 +61,26 @@
             btnCancel.UseVisualStyleBackColor = true;
             btnCancel.Click += btnCancel_Click;
             // 
+            // lblFullName
+            // 
+            lblFullName.AutoSize = true;
+            lblFullName.Location = new Point(10, 43);
+            lblFullName.Name = "lblFullName";
+            lblFullName.Size = new Size(148, 20);
+            lblFullName.TabIndex = 3;
+            lblFullName.Text = "ФИО библиотекаря:";
+            // 
             // LibrarianEditForm
             // 
             AutoScaleDimensions = new SizeF(8F, 20F);
             AutoScaleMode = AutoScaleMode.Font;
             ClientSize = new Size(301, 203);
+            Controls.Add(lblFullName);
             Controls.Add(btnCancel);
             Controls.Add(btnSave);
             Controls.Add(txtFullName);
             Name = "LibrarianEditForm";
-            Text = "LibrarianEditForm";
+            Text = "Добавление и редактирование библиотекаря";
             ResumeLayout(false);
             PerformLayout();
         }
@@ -79,5 +90,6 @@
         private TextBox txtFullName;
         private Button btnSave;
         private Button btnCancel;
+        private Label lblFullName;
     }
 }

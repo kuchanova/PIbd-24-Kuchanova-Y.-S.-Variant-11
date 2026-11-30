@@ -38,11 +38,15 @@
             // dgvCards
             // 
             dgvCards.AllowUserToAddRows = false;
+            dgvCards.AllowUserToDeleteRows = false;
+            dgvCards.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
             dgvCards.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
             dgvCards.Dock = DockStyle.Top;
             dgvCards.Location = new Point(0, 0);
+            dgvCards.MultiSelect = false;
             dgvCards.Name = "dgvCards";
             dgvCards.ReadOnly = true;
+            dgvCards.RowHeadersVisible = false;
             dgvCards.RowHeadersWidth = 51;
             dgvCards.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
             dgvCards.Size = new Size(800, 403);
@@ -88,7 +92,7 @@
             Controls.Add(btnAdd);
             Controls.Add(dgvCards);
             Name = "CardListForm";
-            Text = "CardListForm";
+            Text = "Читательские билеты";
             ((System.ComponentModel.ISupportInitialize)dgvCards).EndInit();
             ResumeLayout(false);
         }

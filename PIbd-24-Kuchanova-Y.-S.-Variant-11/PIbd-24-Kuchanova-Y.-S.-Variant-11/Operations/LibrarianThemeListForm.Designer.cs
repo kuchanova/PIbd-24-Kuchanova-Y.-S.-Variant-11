@@ -36,11 +36,15 @@
             // dgvLibrarianThemes
             // 
             dgvLibrarianThemes.AllowUserToAddRows = false;
+            dgvLibrarianThemes.AllowUserToDeleteRows = false;
+            dgvLibrarianThemes.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
             dgvLibrarianThemes.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
             dgvLibrarianThemes.Dock = DockStyle.Top;
             dgvLibrarianThemes.Location = new Point(0, 0);
+            dgvLibrarianThemes.MultiSelect = false;
             dgvLibrarianThemes.Name = "dgvLibrarianThemes";
             dgvLibrarianThemes.ReadOnly = true;
+            dgvLibrarianThemes.RowHeadersVisible = false;
             dgvLibrarianThemes.RowHeadersWidth = 51;
             dgvLibrarianThemes.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
             dgvLibrarianThemes.Size = new Size(800, 403);
@@ -64,7 +68,7 @@
             Controls.Add(btnAdd);
             Controls.Add(dgvLibrarianThemes);
             Name = "LibrarianThemeListForm";
-            Text = "LibrarianThemeListForm";
+            Text = "Закреплённые тематики";
             ((System.ComponentModel.ISupportInitialize)dgvLibrarianThemes).EndInit();
             ResumeLayout(false);
         }
