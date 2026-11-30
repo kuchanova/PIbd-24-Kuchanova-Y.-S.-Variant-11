@@ -1,19 +1,21 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
-using Unity;
+﻿using Unity;
+using Library.Data;
 using Library.Data.Interfaces;
 using Library.Data.Stubs;
+using Microsoft.Extensions.Logging;
 
 namespace LibraryApp
 {
     public static class ContainerConfig
     {
-        public static IUnityContainer Configure()
+        public static IUnityContainer Configure(
+            ILoggerFactory loggerFactory)
         {
             var container = new UnityContainer();
+
+            container.RegisterInstance<ILoggerFactory>(loggerFactory);
+
+            container.RegisterType<DataContext>();
 
             container.RegisterType<IThemeRepository, ThemeRepositoryStub>();
             container.RegisterType<ILibrarianRepository, LibrarianRepositoryStub>();
