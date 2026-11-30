@@ -26,10 +26,18 @@ namespace LibraryApp
             ILibrarianRepository librarianRepository)
         {
             InitializeComponent();
-            _loanRepository = loanRepository ?? throw new ArgumentNullException(nameof(loanRepository));
-            _readerRepository = readerRepository ?? throw new ArgumentNullException(nameof(readerRepository));
-            _publicationRepository = publicationRepository ?? throw new ArgumentNullException(nameof(publicationRepository));
-            _librarianRepository = librarianRepository ?? throw new ArgumentNullException(nameof(librarianRepository));
+
+            _loanRepository = loanRepository
+                ?? throw new ArgumentNullException(nameof(loanRepository));
+
+            _readerRepository = readerRepository
+                ?? throw new ArgumentNullException(nameof(readerRepository));
+
+            _publicationRepository = publicationRepository
+                ?? throw new ArgumentNullException(nameof(publicationRepository));
+
+            _librarianRepository = librarianRepository
+                ?? throw new ArgumentNullException(nameof(librarianRepository));
 
             LoadComboBoxes();
         }
@@ -39,29 +47,51 @@ namespace LibraryApp
             cmbReader.DataSource = _readerRepository.GetAll().ToList();
             cmbReader.DisplayMember = "FullName";
             cmbReader.ValueMember = "Id";
+            cmbReader.SelectedIndex = -1;
 
             cmbPublication.DataSource = _publicationRepository.GetAll().ToList();
             cmbPublication.DisplayMember = "Title";
             cmbPublication.ValueMember = "Id";
+            cmbPublication.SelectedIndex = -1;
 
             cmbLibrarian.DataSource = _librarianRepository.GetAll().ToList();
             cmbLibrarian.DisplayMember = "FullName";
             cmbLibrarian.ValueMember = "Id";
+            cmbLibrarian.SelectedIndex = -1;
         }
 
         private void btnSave_Click(object sender, EventArgs e)
         {
             try
             {
-                if (cmbReader.SelectedItem == null || cmbPublication.SelectedItem == null || cmbLibrarian.SelectedItem == null)
+                if (cmbReader.SelectedItem == null)
                 {
-                    MessageBox.Show("Выберите читателя, издание и библиотекаря!", "Ошибка", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                    MessageBox.Show("Выберите читателя!", "Ошибка",
+                        MessageBoxButtons.OK, MessageBoxIcon.Warning);
                     return;
                 }
 
-                if (dtpDueDate.Value < dtpIssueDate.Value)
+                if (cmbPublication.SelectedItem == null)
                 {
-                    MessageBox.Show("Срок возврата не может быть раньше даты выдачи!", "Ошибка", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                    MessageBox.Show("Выберите издание!", "Ошибка",
+                        MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                    return;
+                }
+
+                if (cmbLibrarian.SelectedItem == null)
+                {
+                    MessageBox.Show("Выберите библиотекаря!", "Ошибка",
+                        MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                    return;
+                }
+
+                if (dtpDueDate.Value.Date < dtpIssueDate.Value.Date)
+                {
+                    MessageBox.Show(
+                        "Срок возврата не может быть раньше даты выдачи!",
+                        "Ошибка",
+                        MessageBoxButtons.OK,
+                        MessageBoxIcon.Warning);
                     return;
                 }
 
@@ -69,7 +99,15 @@ namespace LibraryApp
                 Publication publication = (Publication)cmbPublication.SelectedItem;
                 Librarian librarian = (Librarian)cmbLibrarian.SelectedItem;
 
-                var newLoan = Loan.Create(0, dtpIssueDate.Value, dtpDueDate.Value, null, reader.Id, publication.Id, librarian.Id);
+                var newLoan = Loan.Create(
+                    0,
+                    dtpIssueDate.Value.Date,
+                    dtpDueDate.Value.Date,
+                    null,
+                    reader.Id,
+                    publication.Id,
+                    librarian.Id);
+
                 _loanRepository.Add(newLoan);
 
                 this.DialogResult = DialogResult.OK;
@@ -77,7 +115,8 @@ namespace LibraryApp
             }
             catch (Exception ex)
             {
-                MessageBox.Show(ex.Message, "Ошибка", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                MessageBox.Show(ex.Message, "Ошибка",
+                    MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
         }
 

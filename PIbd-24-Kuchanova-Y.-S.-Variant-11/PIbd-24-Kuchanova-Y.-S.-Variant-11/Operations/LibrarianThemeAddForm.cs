@@ -24,9 +24,15 @@ namespace LibraryApp
             IThemeRepository themeRepository)
         {
             InitializeComponent();
-            _librarianThemeRepository = librarianThemeRepository ?? throw new ArgumentNullException(nameof(librarianThemeRepository));
-            _librarianRepository = librarianRepository ?? throw new ArgumentNullException(nameof(librarianRepository));
-            _themeRepository = themeRepository ?? throw new ArgumentNullException(nameof(themeRepository));
+
+            _librarianThemeRepository = librarianThemeRepository
+                ?? throw new ArgumentNullException(nameof(librarianThemeRepository));
+
+            _librarianRepository = librarianRepository
+                ?? throw new ArgumentNullException(nameof(librarianRepository));
+
+            _themeRepository = themeRepository
+                ?? throw new ArgumentNullException(nameof(themeRepository));
 
             LoadComboBoxes();
         }
@@ -36,19 +42,29 @@ namespace LibraryApp
             cmbLibrarian.DataSource = _librarianRepository.GetAll().ToList();
             cmbLibrarian.DisplayMember = "FullName";
             cmbLibrarian.ValueMember = "Id";
+            cmbLibrarian.SelectedIndex = -1;
 
             cmbTheme.DataSource = _themeRepository.GetAll().ToList();
             cmbTheme.DisplayMember = "Name";
             cmbTheme.ValueMember = "Id";
+            cmbTheme.SelectedIndex = -1;
         }
 
         private void btnSave_Click(object sender, EventArgs e)
         {
             try
             {
-                if (cmbLibrarian.SelectedItem == null || cmbTheme.SelectedItem == null)
+                if (cmbLibrarian.SelectedItem == null)
                 {
-                    MessageBox.Show("Выберите библиотекаря и тематику!", "Ошибка", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                    MessageBox.Show("Выберите библиотекаря!", "Ошибка",
+                        MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                    return;
+                }
+
+                if (cmbTheme.SelectedItem == null)
+                {
+                    MessageBox.Show("Выберите тематику!", "Ошибка",
+                        MessageBoxButtons.OK, MessageBoxIcon.Warning);
                     return;
                 }
 
@@ -63,7 +79,8 @@ namespace LibraryApp
             }
             catch (Exception ex)
             {
-                MessageBox.Show(ex.Message, "Ошибка", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                MessageBox.Show(ex.Message, "Ошибка",
+                    MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
         }
 

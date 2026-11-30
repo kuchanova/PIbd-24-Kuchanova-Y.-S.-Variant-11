@@ -38,11 +38,15 @@
             // dgvLibrarians
             // 
             dgvLibrarians.AllowUserToAddRows = false;
+            dgvLibrarians.AllowUserToDeleteRows = false;
+            dgvLibrarians.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
             dgvLibrarians.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
             dgvLibrarians.Dock = DockStyle.Top;
             dgvLibrarians.Location = new Point(0, 0);
+            dgvLibrarians.MultiSelect = false;
             dgvLibrarians.Name = "dgvLibrarians";
             dgvLibrarians.ReadOnly = true;
+            dgvLibrarians.RowHeadersVisible = false;
             dgvLibrarians.RowHeadersWidth = 51;
             dgvLibrarians.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
             dgvLibrarians.Size = new Size(800, 403);
@@ -88,7 +92,7 @@
             Controls.Add(btnAdd);
             Controls.Add(dgvLibrarians);
             Name = "LibrarianListForm";
-            Text = "LibrarianListForm";
+            Text = "Библиотекари";
             ((System.ComponentModel.ISupportInitialize)dgvLibrarians).EndInit();
             ResumeLayout(false);
         }

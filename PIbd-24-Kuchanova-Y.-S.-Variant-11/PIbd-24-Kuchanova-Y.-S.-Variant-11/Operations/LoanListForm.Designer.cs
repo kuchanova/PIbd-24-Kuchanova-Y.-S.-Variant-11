@@ -36,11 +36,15 @@
             // dgvLoans
             // 
             dgvLoans.AllowUserToAddRows = false;
+            dgvLoans.AllowUserToDeleteRows = false;
+            dgvLoans.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
             dgvLoans.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
             dgvLoans.Dock = DockStyle.Top;
             dgvLoans.Location = new Point(0, 0);
+            dgvLoans.MultiSelect = false;
             dgvLoans.Name = "dgvLoans";
             dgvLoans.ReadOnly = true;
+            dgvLoans.RowHeadersVisible = false;
             dgvLoans.RowHeadersWidth = 51;
             dgvLoans.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
             dgvLoans.Size = new Size(800, 403);
@@ -64,7 +68,7 @@
             Controls.Add(btnAdd);
             Controls.Add(dgvLoans);
             Name = "LoanListForm";
-            Text = "LoanListForm";
+            Text = "Выдачи изданий";
             ((System.ComponentModel.ISupportInitialize)dgvLoans).EndInit();
             ResumeLayout(false);
         }

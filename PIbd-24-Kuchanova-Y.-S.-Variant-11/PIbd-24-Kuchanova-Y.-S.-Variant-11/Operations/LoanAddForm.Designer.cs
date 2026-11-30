@@ -89,6 +89,7 @@
             // 
             // cmbReader
             // 
+            cmbReader.DropDownStyle = ComboBoxStyle.DropDownList;
             cmbReader.FormattingEnabled = true;
             cmbReader.Location = new Point(299, 27);
             cmbReader.Name = "cmbReader";
@@ -97,6 +98,7 @@
             // 
             // cmbLibrarian
             // 
+            cmbLibrarian.DropDownStyle = ComboBoxStyle.DropDownList;
             cmbLibrarian.FormattingEnabled = true;
             cmbLibrarian.Location = new Point(299, 121);
             cmbLibrarian.Name = "cmbLibrarian";
@@ -105,6 +107,7 @@
             // 
             // cmbPublication
             // 
+            cmbPublication.DropDownStyle = ComboBoxStyle.DropDownList;
             cmbPublication.FormattingEnabled = true;
             cmbPublication.Location = new Point(299, 74);
             cmbPublication.Name = "cmbPublication";
@@ -133,6 +136,7 @@
             btnSave.TabIndex = 10;
             btnSave.Text = "Сохранить";
             btnSave.UseVisualStyleBackColor = true;
+            btnSave.Click += btnSave_Click;
             // 
             // btnCancel
             // 
@@ -142,12 +146,13 @@
             btnCancel.TabIndex = 11;
             btnCancel.Text = "Отмена";
             btnCancel.UseVisualStyleBackColor = true;
+            btnCancel.Click += btnCancel_Click;
             // 
             // LoanAddForm
             // 
             AutoScaleDimensions = new SizeF(8F, 20F);
             AutoScaleMode = AutoScaleMode.Font;
-            ClientSize = new Size(489, 387);
+            ClientSize = new Size(475, 387);
             Controls.Add(btnCancel);
             Controls.Add(btnSave);
             Controls.Add(dtpDueDate);
@@ -161,7 +166,7 @@
             Controls.Add(lblLibrarian);
             Controls.Add(lblReader);
             Name = "LoanAddForm";
-            Text = "LoanAddForm";
+            Text = "Выдача издания";
             ResumeLayout(false);
             PerformLayout();
         }

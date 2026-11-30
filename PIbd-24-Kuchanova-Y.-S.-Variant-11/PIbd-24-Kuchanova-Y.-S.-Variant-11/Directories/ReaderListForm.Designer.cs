@@ -38,11 +38,15 @@
             // dgvReaders
             // 
             dgvReaders.AllowUserToAddRows = false;
+            dgvReaders.AllowUserToDeleteRows = false;
+            dgvReaders.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
             dgvReaders.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
             dgvReaders.Dock = DockStyle.Top;
             dgvReaders.Location = new Point(0, 0);
+            dgvReaders.MultiSelect = false;
             dgvReaders.Name = "dgvReaders";
             dgvReaders.ReadOnly = true;
+            dgvReaders.RowHeadersVisible = false;
             dgvReaders.RowHeadersWidth = 51;
             dgvReaders.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
             dgvReaders.Size = new Size(800, 403);
@@ -88,7 +92,7 @@
             Controls.Add(btnAdd);
             Controls.Add(dgvReaders);
             Name = "ReaderListForm";
-            Text = "ReaderListForm";
+            Text = "Читатели";
             ((System.ComponentModel.ISupportInitialize)dgvReaders).EndInit();
             ResumeLayout(false);
         }

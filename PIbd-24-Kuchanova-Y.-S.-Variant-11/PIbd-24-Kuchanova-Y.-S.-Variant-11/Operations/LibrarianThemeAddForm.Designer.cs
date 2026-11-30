@@ -47,6 +47,7 @@
             // 
             // cmbLibrarian
             // 
+            cmbLibrarian.DropDownStyle = ComboBoxStyle.DropDownList;
             cmbLibrarian.FormattingEnabled = true;
             cmbLibrarian.Location = new Point(142, 73);
             cmbLibrarian.Name = "cmbLibrarian";
@@ -55,21 +56,23 @@
             // 
             // btnSave
             // 
-            btnSave.Location = new Point(49, 137);
+            btnSave.Location = new Point(164, 130);
             btnSave.Name = "btnSave";
             btnSave.Size = new Size(94, 29);
             btnSave.TabIndex = 10;
             btnSave.Text = "Сохранить";
             btnSave.UseVisualStyleBackColor = true;
+            btnSave.Click += btnSave_Click;
             // 
             // btnCancel
             // 
-            btnCancel.Location = new Point(169, 137);
+            btnCancel.Location = new Point(164, 175);
             btnCancel.Name = "btnCancel";
             btnCancel.Size = new Size(94, 29);
             btnCancel.TabIndex = 11;
             btnCancel.Text = "Отмена";
             btnCancel.UseVisualStyleBackColor = true;
+            btnCancel.Click += btnCancel_Click;
             // 
             // lblTheme
             // 
@@ -82,6 +85,7 @@
             // 
             // cmbTheme
             // 
+            cmbTheme.DropDownStyle = ComboBoxStyle.DropDownList;
             cmbTheme.FormattingEnabled = true;
             cmbTheme.Location = new Point(142, 23);
             cmbTheme.Name = "cmbTheme";
@@ -100,7 +104,7 @@
             Controls.Add(cmbLibrarian);
             Controls.Add(lblLibrarian);
             Name = "LibrarianThemeAddForm";
-            Text = "LoanAddForm";
+            Text = "Закрепление тематики за библиотекарем";
             ResumeLayout(false);
             PerformLayout();
         }

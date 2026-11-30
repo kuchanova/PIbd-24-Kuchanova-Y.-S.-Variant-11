@@ -38,11 +38,15 @@
             // dgvPublications
             // 
             dgvPublications.AllowUserToAddRows = false;
+            dgvPublications.AllowUserToDeleteRows = false;
+            dgvPublications.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
             dgvPublications.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
             dgvPublications.Dock = DockStyle.Top;
             dgvPublications.Location = new Point(0, 0);
+            dgvPublications.MultiSelect = false;
             dgvPublications.Name = "dgvPublications";
             dgvPublications.ReadOnly = true;
+            dgvPublications.RowHeadersVisible = false;
             dgvPublications.RowHeadersWidth = 51;
             dgvPublications.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
             dgvPublications.Size = new Size(800, 403);
@@ -88,7 +92,7 @@
             Controls.Add(btnAdd);
             Controls.Add(dgvPublications);
             Name = "PublicationListForm";
-            Text = "PublicationListForm";
+            Text = "Издания";
             ((System.ComponentModel.ISupportInitialize)dgvPublications).EndInit();
             ResumeLayout(false);
         }
