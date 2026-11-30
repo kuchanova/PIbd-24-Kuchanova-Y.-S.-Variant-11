@@ -24,5 +24,55 @@ namespace Library.Data
 
             optionsBuilder.UseNpgsql($"Host=localhost;Port=5432;Database=LibraryDb;Username=postgres;Password={password}");
         }
+
+        protected override void OnModelCreating(ModelBuilder modelBuilder)
+        {
+            base.OnModelCreating(modelBuilder);
+
+            modelBuilder.Entity<Reader>()
+                .HasOne(r => r.LibraryCard)
+                .WithOne()
+                .HasForeignKey<Reader>(r => r.CardId)
+                .OnDelete(DeleteBehavior.Restrict);
+
+            modelBuilder.Entity<Publication>()
+                .HasOne(p => p.Theme)
+                .WithMany()
+                .HasForeignKey(p => p.ThemeId)
+                .OnDelete(DeleteBehavior.Restrict);
+
+            modelBuilder.Entity<LibrarianTheme>()
+                .HasKey(lt => new { lt.LibrarianId, lt.ThemeId });
+
+            modelBuilder.Entity<LibrarianTheme>()
+                .HasOne(lt => lt.Librarian)
+                .WithMany()
+                .HasForeignKey(lt => lt.LibrarianId)
+                .OnDelete(DeleteBehavior.Restrict);
+
+            modelBuilder.Entity<LibrarianTheme>()
+                .HasOne(lt => lt.Theme)
+                .WithMany()
+                .HasForeignKey(lt => lt.ThemeId)
+                .OnDelete(DeleteBehavior.Restrict);
+
+            modelBuilder.Entity<Loan>()
+                .HasOne(l => l.Reader)
+                .WithMany()
+                .HasForeignKey(l => l.ReaderId)
+                .OnDelete(DeleteBehavior.Restrict);
+
+            modelBuilder.Entity<Loan>()
+                .HasOne(l => l.Publication)
+                .WithMany()
+                .HasForeignKey(l => l.PublicationId)
+                .OnDelete(DeleteBehavior.Restrict);
+
+            modelBuilder.Entity<Loan>()
+                .HasOne(l => l.Librarian)
+                .WithMany()
+                .HasForeignKey(l => l.LibrarianId)
+                .OnDelete(DeleteBehavior.Restrict);
+        }
     }
 }
