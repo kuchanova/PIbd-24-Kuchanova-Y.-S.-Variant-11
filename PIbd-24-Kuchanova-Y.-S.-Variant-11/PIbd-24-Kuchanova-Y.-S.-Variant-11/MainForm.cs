@@ -75,5 +75,11 @@ namespace LibraryApp
             var form = _container.Resolve<LibrariansReportForm>();
             form.ShowDialog();
         }
+
+        private void menuLoansReport_Click(object sender, EventArgs e)
+        {
+            var form = _container.Resolve<LoansReportForm>();
+            form.ShowDialog();
+        }
     }
 }
