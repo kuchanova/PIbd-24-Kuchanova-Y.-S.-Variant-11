@@ -1,4 +1,5 @@
-﻿using System;
+﻿using LibraryApp.Reports;
+using System;
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Data;
@@ -60,6 +61,12 @@ namespace LibraryApp
         private void menuLibrarianThemes_Click(object sender, EventArgs e)
         {
             var form = _container.Resolve<LibrarianThemeListForm>();
+            form.ShowDialog();
+        }
+
+        private void menuDirectoriesReport_Click(object sender, EventArgs e)
+        {
+            var form = _container.Resolve<DirectoriesReportForm>();
             form.ShowDialog();
         }
     }
