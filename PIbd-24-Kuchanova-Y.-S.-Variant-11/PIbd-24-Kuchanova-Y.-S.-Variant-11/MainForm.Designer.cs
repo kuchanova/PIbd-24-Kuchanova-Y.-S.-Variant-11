@@ -40,6 +40,7 @@
             menuLibrarianThemes = new ToolStripMenuItem();
             menuReports = new ToolStripMenuItem();
             menuDirectoriesReport = new ToolStripMenuItem();
+            menuLibrariansReport = new ToolStripMenuItem();
             menuStrip1.SuspendLayout();
             SuspendLayout();
             // 
@@ -118,7 +119,7 @@
             // 
             // menuReports
             // 
-            menuReports.DropDownItems.AddRange(new ToolStripItem[] { menuDirectoriesReport });
+            menuReports.DropDownItems.AddRange(new ToolStripItem[] { menuDirectoriesReport, menuLibrariansReport });
             menuReports.Name = "menuReports";
             menuReports.Size = new Size(73, 24);
             menuReports.Text = "Отчеты";
@@ -126,9 +127,16 @@
             // menuDirectoriesReport
             // 
             menuDirectoriesReport.Name = "menuDirectoriesReport";
-            menuDirectoriesReport.Size = new Size(312, 26);
+            menuDirectoriesReport.Size = new Size(359, 26);
             menuDirectoriesReport.Text = "Выгрузка справочников в Word";
             menuDirectoriesReport.Click += menuDirectoriesReport_Click;
+            // 
+            // menuLibrariansReport
+            // 
+            menuLibrariansReport.Name = "menuLibrariansReport";
+            menuLibrariansReport.Size = new Size(359, 26);
+            menuLibrariansReport.Text = "Отчет о работе библиотекарей в Excel";
+            menuLibrariansReport.Click += menuLibrariansReport_Click;
             // 
             // MainForm
             // 
@@ -159,5 +167,6 @@
         private ToolStripMenuItem menuLibrarianThemes;
         private ToolStripMenuItem menuReports;
         private ToolStripMenuItem menuDirectoriesReport;
+        private ToolStripMenuItem menuLibrariansReport;
     }
 }

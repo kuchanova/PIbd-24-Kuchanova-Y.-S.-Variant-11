@@ -29,6 +29,7 @@ namespace LibraryApp
             container.RegisterFactory<ILogger<LibrarianThemeRepository>>(c => loggerFactory.CreateLogger<LibrarianThemeRepository>());
             container.RegisterFactory<ILogger<LoanRepository>>(c => loggerFactory.CreateLogger<LoanRepository>());
             container.RegisterFactory<ILogger<DirectoriesReport>>(c => loggerFactory.CreateLogger<DirectoriesReport>());
+            container.RegisterFactory<ILogger<LibrariansReport>>(c => loggerFactory.CreateLogger<LibrariansReport>());
 
             container.RegisterType<IThemeRepository, ThemeRepository>();
             container.RegisterType<ILibrarianRepository, LibrarianRepository>();
@@ -38,6 +39,7 @@ namespace LibraryApp
             container.RegisterType<ILoanRepository, LoanRepository>();
             container.RegisterType<ILibrarianThemeRepository, LibrarianThemeRepository>();
             container.RegisterType<DirectoriesReport>();
+            container.RegisterType<LibrariansReport>();
 
             return container;
         }
