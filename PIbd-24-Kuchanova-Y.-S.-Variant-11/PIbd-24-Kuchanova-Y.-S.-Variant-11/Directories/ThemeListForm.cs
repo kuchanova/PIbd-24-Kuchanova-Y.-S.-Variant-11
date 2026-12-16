@@ -1,5 +1,7 @@
 ﻿using Library.Data.Interfaces;
 using Library.Domain.Models;
+using Microsoft.EntityFrameworkCore;
+using Npgsql;
 using System;
 using System.Collections.Generic;
 using System.ComponentModel;
@@ -75,9 +77,13 @@ namespace LibraryApp
                         _themeRepository.Delete(selectedTheme.Id);
                         LoadData();
                     }
-                    catch (Exception ex)
+                    catch (DbUpdateException ex) when (ex.InnerException is PostgresException { SqlState: "23503" })
                     {
-                        MessageBox.Show(ex.Message, "Ошибка удаления", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                        MessageBox.Show("Невозможно удалить тематику, так как она используется в других записях.", "Ошибка удаления", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                    }
+                    catch (Exception)
+                    {
+                        MessageBox.Show("Не удалось удалить тематику.", "Ошибка удаления", MessageBoxButtons.OK, MessageBoxIcon.Error);
                     }
                 }
             }

@@ -1,5 +1,7 @@
 ﻿using Library.Data.Interfaces;
 using Library.Domain.Models;
+using Microsoft.EntityFrameworkCore;
+using Npgsql;
 using System;
 using System.Collections.Generic;
 using System.ComponentModel;
@@ -77,9 +79,13 @@ namespace LibraryApp
                         _readerRepository.Delete(selected.Id);
                         LoadData();
                     }
-                    catch (Exception ex)
+                    catch (DbUpdateException ex) when (ex.InnerException is PostgresException { SqlState: "23503" })
                     {
-                        MessageBox.Show(ex.Message, "Ошибка удаления", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                        MessageBox.Show("Невозможно удалить читателя, так как у него имеются записи о выдачах.", "Ошибка удаления", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                    }
+                    catch (Exception)
+                    {
+                        MessageBox.Show("Не удалось удалить читателя.", "Ошибка удаления", MessageBoxButtons.OK, MessageBoxIcon.Error);
                     }
                 }
             }
