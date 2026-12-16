@@ -1,0 +1,55 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net9.0-windows</TargetFramework>
+    <RootNamespace>LibraryApp</RootNamespace>
+    <Nullable>enable</Nullable>
+    <UseWindowsForms>true</UseWindowsForms>
+    <ImplicitUsings>enable</ImplicitUsings>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Unity" Version="5.11.10" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\Library.Data\Library.Data.csproj" />
+    <ProjectReference Include="..\Library.Domain\Library.Domain.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Compile Update="Directories\CardEditForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="Operations\LibrarianThemeAddForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="Operations\LibrarianThemeListForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="Operations\LoanListForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="Directories\CardListForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="Directories\LibrarianListForm.cs" />
+    <Compile Update="Directories\LibrarianEditForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="Directories\ReaderEditForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="Directories\PublicationEditForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="Directories\ReaderListForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="Directories\PublicationListForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+  </ItemGroup>
+
+</Project>
