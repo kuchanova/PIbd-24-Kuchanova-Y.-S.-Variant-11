@@ -80,7 +80,7 @@ namespace LibraryApp
 
                 if (_reader == null)
                 {
-                    var newReader = Reader.Create(1, txtFullName.Text, selectedCard.Id);
+                    var newReader = Reader.Create(0, txtFullName.Text, selectedCard.Id);
                     _readerRepository.Add(newReader);
                 }
                 else

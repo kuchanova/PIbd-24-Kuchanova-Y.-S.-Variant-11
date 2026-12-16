@@ -1,5 +1,7 @@
 ﻿using Library.Data.Interfaces;
 using Library.Domain.Models;
+using Microsoft.EntityFrameworkCore;
+using Npgsql;
 using System;
 using System.Collections.Generic;
 using System.ComponentModel;
@@ -39,7 +41,10 @@ namespace LibraryApp
         {
             using (var editForm = new PublicationEditForm(_publicationRepository, _themeRepository))
             {
-                if (editForm.ShowDialog() == DialogResult.OK) LoadData();
+                if (editForm.ShowDialog() == DialogResult.OK)
+                {
+                    LoadData();
+                }
             }
         }
 
@@ -49,23 +54,45 @@ namespace LibraryApp
             {
                 using (var editForm = new PublicationEditForm(_publicationRepository, _themeRepository, selected))
                 {
-                    if (editForm.ShowDialog() == DialogResult.OK) LoadData();
+                    if (editForm.ShowDialog() == DialogResult.OK)
+                    {
+                        LoadData();
+                    }
                 }
             }
-            else MessageBox.Show("Выберите строку.", "Внимание", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+            else
+            {
+                MessageBox.Show("Выберите строку для редактирования.", "Внимание", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+            }
         }
 
         private void btnDelete_Click(object sender, EventArgs e)
         {
             if (dgvPublications.CurrentRow?.DataBoundItem is Publication selected)
             {
-                if (MessageBox.Show($"Удалить '{selected.Title}'?", "Подтверждение", MessageBoxButtons.YesNo) == DialogResult.Yes)
+                var result = MessageBox.Show($"Удалить издание '{selected.Title}'?", "Подтверждение", MessageBoxButtons.YesNo, MessageBoxIcon.Question);
+
+                if (result == DialogResult.Yes)
                 {
-                    _publicationRepository.Delete(selected.Id);
-                    LoadData();
+                    try
+                    {
+                        _publicationRepository.Delete(selected.Id);
+                        LoadData();
+                    }
+                    catch (DbUpdateException ex) when (ex.InnerException is PostgresException { SqlState: "23503" })
+                    {
+                        MessageBox.Show("Невозможно удалить издание, так как оно используется в записях о выдачах.", "Ошибка удаления", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                    }
+                    catch (Exception)
+                    {
+                        MessageBox.Show("Не удалось удалить издание.", "Ошибка удаления", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                    }
                 }
             }
-            else MessageBox.Show("Выберите строку.", "Внимание", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+            else
+            {
+                MessageBox.Show("Выберите строку для удаления.", "Внимание", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+            }
         }
     }
 }

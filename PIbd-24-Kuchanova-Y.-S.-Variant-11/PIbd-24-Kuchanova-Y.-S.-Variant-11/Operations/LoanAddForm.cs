@@ -100,7 +100,7 @@ namespace LibraryApp
                 Librarian librarian = (Librarian)cmbLibrarian.SelectedItem;
 
                 var newLoan = Loan.Create(
-                    1,
+                    0,
                     dtpIssueDate.Value.Date,
                     dtpDueDate.Value.Date,
                     null,

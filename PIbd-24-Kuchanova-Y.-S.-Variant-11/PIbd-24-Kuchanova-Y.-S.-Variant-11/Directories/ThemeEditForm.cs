@@ -46,7 +46,7 @@ namespace LibraryApp
 
                 if (_theme == null)
                 {
-                    var newTheme = Theme.Create(1, txtName.Text);
+                    var newTheme = Theme.Create(0, txtName.Text);
                     _themeRepository.Add(newTheme);
                 }
                 else

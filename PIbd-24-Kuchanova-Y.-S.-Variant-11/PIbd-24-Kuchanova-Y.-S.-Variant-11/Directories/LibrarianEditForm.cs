@@ -45,7 +45,7 @@ namespace LibraryApp
 
                 if (_librarian == null)
                 {
-                    var newLibrarian = Librarian.Create(1, txtFullName.Text);
+                    var newLibrarian = Librarian.Create(0, txtFullName.Text);
                     _librarianRepository.Add(newLibrarian);
                 }
                 else

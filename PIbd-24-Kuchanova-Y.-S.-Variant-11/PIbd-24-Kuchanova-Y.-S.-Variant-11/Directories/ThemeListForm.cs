@@ -1,5 +1,7 @@
 ﻿using Library.Data.Interfaces;
 using Library.Domain.Models;
+using Microsoft.EntityFrameworkCore;
+using Npgsql;
 using System;
 using System.Collections.Generic;
 using System.ComponentModel;
@@ -67,10 +69,22 @@ namespace LibraryApp
             if (dgvThemes.CurrentRow?.DataBoundItem is Theme selectedTheme)
             {
                 var result = MessageBox.Show($"Удалить тематику '{selectedTheme.Name}'?", "Подтверждение", MessageBoxButtons.YesNo, MessageBoxIcon.Question);
+
                 if (result == DialogResult.Yes)
                 {
-                    _themeRepository.Delete(selectedTheme.Id);
-                    LoadData();
+                    try
+                    {
+                        _themeRepository.Delete(selectedTheme.Id);
+                        LoadData();
+                    }
+                    catch (DbUpdateException ex) when (ex.InnerException is PostgresException { SqlState: "23503" })
+                    {
+                        MessageBox.Show("Невозможно удалить тематику, так как она используется в других записях.", "Ошибка удаления", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                    }
+                    catch (Exception)
+                    {
+                        MessageBox.Show("Не удалось удалить тематику.", "Ошибка удаления", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                    }
                 }
             }
             else
