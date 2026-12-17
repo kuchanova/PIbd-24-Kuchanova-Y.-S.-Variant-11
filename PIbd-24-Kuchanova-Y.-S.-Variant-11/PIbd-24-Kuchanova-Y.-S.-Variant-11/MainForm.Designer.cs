@@ -39,6 +39,9 @@
             menuLoans = new ToolStripMenuItem();
             menuLibrarianThemes = new ToolStripMenuItem();
             menuReports = new ToolStripMenuItem();
+            menuDirectoriesReport = new ToolStripMenuItem();
+            menuLibrariansReport = new ToolStripMenuItem();
+            menuLoansReport = new ToolStripMenuItem();
             menuStrip1.SuspendLayout();
             SuspendLayout();
             // 
@@ -117,9 +120,31 @@
             // 
             // menuReports
             // 
+            menuReports.DropDownItems.AddRange(new ToolStripItem[] { menuDirectoriesReport, menuLibrariansReport, menuLoansReport });
             menuReports.Name = "menuReports";
             menuReports.Size = new Size(73, 24);
             menuReports.Text = "Отчеты";
+            // 
+            // menuDirectoriesReport
+            // 
+            menuDirectoriesReport.Name = "menuDirectoriesReport";
+            menuDirectoriesReport.Size = new Size(388, 26);
+            menuDirectoriesReport.Text = "Выгрузка справочников в Word";
+            menuDirectoriesReport.Click += menuDirectoriesReport_Click;
+            // 
+            // menuLibrariansReport
+            // 
+            menuLibrariansReport.Name = "menuLibrariansReport";
+            menuLibrariansReport.Size = new Size(388, 26);
+            menuLibrariansReport.Text = "Отчет о работе библиотекарей в Excel";
+            menuLibrariansReport.Click += menuLibrariansReport_Click;
+            // 
+            // menuLoansReport
+            // 
+            menuLoansReport.Name = "menuLoansReport";
+            menuLoansReport.Size = new Size(388, 26);
+            menuLoansReport.Text = "Распределение выдач по тематикам в PDF";
+            menuLoansReport.Click += menuLoansReport_Click;
             // 
             // MainForm
             // 
@@ -149,5 +174,8 @@
         private ToolStripMenuItem menuLoans;
         private ToolStripMenuItem menuLibrarianThemes;
         private ToolStripMenuItem menuReports;
+        private ToolStripMenuItem menuDirectoriesReport;
+        private ToolStripMenuItem menuLibrariansReport;
+        private ToolStripMenuItem menuLoansReport;
     }
 }

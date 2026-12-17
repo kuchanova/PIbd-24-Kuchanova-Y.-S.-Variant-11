@@ -5,6 +5,7 @@ using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Logging;
 using Unity;
 using Unity.Lifetime;
+using LibraryApp.Reports;
 
 namespace LibraryApp
 {
@@ -27,6 +28,9 @@ namespace LibraryApp
             container.RegisterFactory<ILogger<PublicationRepository>>(c => loggerFactory.CreateLogger<PublicationRepository>());
             container.RegisterFactory<ILogger<LibrarianThemeRepository>>(c => loggerFactory.CreateLogger<LibrarianThemeRepository>());
             container.RegisterFactory<ILogger<LoanRepository>>(c => loggerFactory.CreateLogger<LoanRepository>());
+            container.RegisterFactory<ILogger<DirectoriesReport>>(c => loggerFactory.CreateLogger<DirectoriesReport>());
+            container.RegisterFactory<ILogger<LibrariansReport>>(c => loggerFactory.CreateLogger<LibrariansReport>());
+            container.RegisterFactory<ILogger<LoansReport>>(c => loggerFactory.CreateLogger<LoansReport>());
 
             container.RegisterType<IThemeRepository, ThemeRepository>();
             container.RegisterType<ILibrarianRepository, LibrarianRepository>();
@@ -35,6 +39,9 @@ namespace LibraryApp
             container.RegisterType<ILibraryCardRepository, LibraryCardRepository>();
             container.RegisterType<ILoanRepository, LoanRepository>();
             container.RegisterType<ILibrarianThemeRepository, LibrarianThemeRepository>();
+            container.RegisterType<DirectoriesReport>();
+            container.RegisterType<LibrariansReport>();
+            container.RegisterType<LoansReport>();
 
             return container;
         }
