@@ -22,7 +22,7 @@ namespace LibraryApp.Reports
             _logger = logger ?? throw new ArgumentNullException(nameof(logger));
         }
 
-        public void Generate(string fileName, DateTime startDate, DateTime finishDate)
+        public void Generate(string fileName, DateTime startDate, DateTime finishDate, List<int> selectedLibrarianIds)
         {
             try
             {
@@ -32,13 +32,17 @@ namespace LibraryApp.Reports
                 if (startDate > finishDate)
                     throw new ArgumentException("Дата начала не может быть позже даты окончания.");
 
-                _logger.LogInformation("Формирование отчета библиотекарей за период с {StartDate} по {FinishDate}", startDate, finishDate);
+                if (selectedLibrarianIds == null || selectedLibrarianIds.Count == 0)
+                    throw new ArgumentException("Выберите хотя бы одного библиотекаря.");
+
+                _logger.LogInformation("Формирование отчета библиотекарей за период с {StartDate} по {FinishDate}. Выбранные библиотекари: {LibrarianIds}", startDate, finishDate, string.Join(", ", selectedLibrarianIds));
 
                 var librarians = _librarianRepository.GetAll();
                 var librarianThemes = _librarianThemeRepository.GetAll().ToList();
                 var loans = _loanRepository.GetAll().ToList();
 
                 var reportData = librarians
+                    .Where(librarian => selectedLibrarianIds.Contains(librarian.Id))
                     .OrderBy(librarian => librarian.FullName)
                     .Select(librarian => new
                     {

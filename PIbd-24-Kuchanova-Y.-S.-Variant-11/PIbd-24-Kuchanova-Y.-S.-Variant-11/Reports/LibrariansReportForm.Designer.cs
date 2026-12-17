@@ -35,12 +35,14 @@
             dtpFinishDate = new DateTimePicker();
             btnGenerate = new Button();
             btnCancel = new Button();
+            lblLibrarians = new Label();
+            clbLibrarians = new CheckedListBox();
             SuspendLayout();
             // 
             // lblTitle
             // 
             lblTitle.AutoSize = true;
-            lblTitle.Location = new Point(12, 9);
+            lblTitle.Location = new Point(16, 140);
             lblTitle.Name = "lblTitle";
             lblTitle.Size = new Size(186, 20);
             lblTitle.TabIndex = 0;
@@ -49,7 +51,7 @@
             // lblStartDate
             // 
             lblStartDate.AutoSize = true;
-            lblStartDate.Location = new Point(12, 43);
+            lblStartDate.Location = new Point(12, 180);
             lblStartDate.Name = "lblStartDate";
             lblStartDate.Size = new Size(97, 20);
             lblStartDate.TabIndex = 1;
@@ -58,7 +60,7 @@
             // lblFinishDate
             // 
             lblFinishDate.AutoSize = true;
-            lblFinishDate.Location = new Point(12, 91);
+            lblFinishDate.Location = new Point(12, 227);
             lblFinishDate.Name = "lblFinishDate";
             lblFinishDate.Size = new Size(124, 20);
             lblFinishDate.TabIndex = 2;
@@ -67,7 +69,7 @@
             // dtpStartDate
             // 
             dtpStartDate.Format = DateTimePickerFormat.Short;
-            dtpStartDate.Location = new Point(161, 43);
+            dtpStartDate.Location = new Point(161, 175);
             dtpStartDate.Name = "dtpStartDate";
             dtpStartDate.Size = new Size(158, 27);
             dtpStartDate.TabIndex = 3;
@@ -75,14 +77,14 @@
             // dtpFinishDate
             // 
             dtpFinishDate.Format = DateTimePickerFormat.Short;
-            dtpFinishDate.Location = new Point(161, 91);
+            dtpFinishDate.Location = new Point(161, 220);
             dtpFinishDate.Name = "dtpFinishDate";
             dtpFinishDate.Size = new Size(158, 27);
             dtpFinishDate.TabIndex = 4;
             // 
             // btnGenerate
             // 
-            btnGenerate.Location = new Point(55, 152);
+            btnGenerate.Location = new Point(48, 271);
             btnGenerate.Name = "btnGenerate";
             btnGenerate.Size = new Size(124, 29);
             btnGenerate.TabIndex = 5;
@@ -92,7 +94,7 @@
             // 
             // btnCancel
             // 
-            btnCancel.Location = new Point(185, 152);
+            btnCancel.Location = new Point(178, 271);
             btnCancel.Name = "btnCancel";
             btnCancel.Size = new Size(124, 29);
             btnCancel.TabIndex = 6;
@@ -100,11 +102,30 @@
             btnCancel.UseVisualStyleBackColor = true;
             btnCancel.Click += btnCancel_Click;
             // 
+            // lblLibrarians
+            // 
+            lblLibrarians.AutoSize = true;
+            lblLibrarians.Location = new Point(9, 11);
+            lblLibrarians.Name = "lblLibrarians";
+            lblLibrarians.Size = new Size(193, 20);
+            lblLibrarians.TabIndex = 7;
+            lblLibrarians.Text = "Выберите библиотекарей:";
+            // 
+            // clbLibrarians
+            // 
+            clbLibrarians.FormattingEnabled = true;
+            clbLibrarians.Location = new Point(204, 11);
+            clbLibrarians.Name = "clbLibrarians";
+            clbLibrarians.Size = new Size(267, 114);
+            clbLibrarians.TabIndex = 8;
+            // 
             // LibrariansReportForm
             // 
             AutoScaleDimensions = new SizeF(8F, 20F);
             AutoScaleMode = AutoScaleMode.Font;
-            ClientSize = new Size(382, 193);
+            ClientSize = new Size(483, 312);
+            Controls.Add(clbLibrarians);
+            Controls.Add(lblLibrarians);
             Controls.Add(btnCancel);
             Controls.Add(btnGenerate);
             Controls.Add(dtpFinishDate);
@@ -131,5 +152,7 @@
         private DateTimePicker dtpFinishDate;
         private Button btnGenerate;
         private Button btnCancel;
+        private Label lblLibrarians;
+        private CheckedListBox clbLibrarians;
     }
 }
